@@ -10,5 +10,5 @@
  */
 window.PORTAL = {
   clientId: '823310669789-nac1a9bb9acn9eqgmhq8gbrr59nsrsh8.apps.googleusercontent.com',
-  backendUrl: 'https://script.google.com/macros/s/AKfycbw4CEwMeMgiVM5bbgBT3ql9yqjWR0e5951vQiqFeLMYgl-d8U3quZioO7TmIlY3L35/exec'
+  backendUrl: 'https://script.google.com/macros/s/AKfycbw4CEwMeMgiVM5bbgBT3ql9yqjWR0e5951vQiqFeLMYgl-d8U3quZioO7TmIlY3L35I/exec'
 };
