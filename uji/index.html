@@ -36,12 +36,10 @@
   .pita { background: #d9a441; color: #2b1d05; font-weight: 700; font-size: 14px; text-align: center; padding: 6px 12px; }
 
   /* Layar masuk: satu pintu */
-  #panelMasuk { min-height: min(720px, 86vh); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px 72px; padding: 40px 0; }
-  .pintuBesar { width: 200px; flex: none; }
-  .pintuBesar .kusen { height: 300px; }
-  .pintuBesar .kaca { height: 140px; background: #ffffff; border: 0; }
-  .pintuBesar .gagang { top: 176px; }
-  .pintuBesar .kaca img { width: 104px; height: 114px; object-fit: contain; }
+  #panelMasuk { min-height: min(720px, 86vh); display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 36px 72px; padding: 40px 0; }
+  .pintuBesar { width: 236px; flex: none; }
+  .pintuBesar .bulat { position: absolute; left: 23.3%; top: 9.3%; width: 53.4%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pintuBesar .bulat img { width: 74%; height: 80%; object-fit: contain; }
   .kataMasuk { max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
   .kataMasuk h1 { font-size: clamp(30px, 5vw, 42px); }
   h1 { line-height: 1.14; font-weight: 800; letter-spacing: -0.02em; }
@@ -59,19 +57,22 @@
   #sapaan { font-size: 40px; }
   .ajakan { font-size: 17px; margin-top: 6px; }
   #tanggal { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-  #daftarKartu { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 32px; }
+  #daftarKartu { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 34px 30px; }
 
   .kartuAplikasi { display: block; color: inherit; text-decoration: none; border-radius: 8px; }
-  .kusen { position: relative; height: 272px; background: #fbe6a2; border: 8px solid #ffffff; border-bottom: 0; border-radius: 8px 8px 0 0; perspective: 800px; }
-  .daun { position: absolute; inset: 0; transform-origin: left center; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-  .kaca { height: 122px; border: 2px solid; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
-  .kaca svg { width: 48px; height: 48px; }
-  .gagang { position: absolute; right: 12px; top: 158px; width: 13px; height: 13px; border-radius: 50%; background: currentColor; }
-  .namaKartu { display: block; font-size: 20px; line-height: 1.2; font-weight: 700; padding-right: 14px; overflow-wrap: anywhere; }
-  .jenisKartu { display: block; font-size: 14px; font-weight: 600; margin-top: 4px; }
-  .lantai { height: 8px; background: var(--ambang); border-radius: 0 0 4px 4px; margin: 0 -6px; }
-  a.kartuAplikasi:hover .daun, a.kartuAplikasi:focus-visible .daun { transform: rotateY(-32deg); }
+  .kusen { position: relative; aspect-ratio: 240 / 300; margin: 0 4%; background: #f3d98c; border: 9px solid #ffffff; border-bottom: 0; perspective: 900px; box-shadow: 0 0 0 1px #d5e0d0, 0 10px 22px rgba(20, 40, 29, .13); }
+  .lis { height: 11px; margin: 0 1%; background: #ffffff; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px #d5e0d0, 0 3px 4px rgba(20, 40, 29, .12); position: relative; z-index: 1; }
+  .kamar, .daun, .daun svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .daun { transform-origin: left center; transition: transform .45s cubic-bezier(.2, .7, .2, 1); box-shadow: 2px 0 5px rgba(20, 40, 29, .3); }
+  .papanNama { position: absolute; left: 8%; right: 8%; top: 62.5%; height: 24.5%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fffaea; color: #14281d; border: 2px solid #e0c98c; border-radius: 5px; padding: 2px 6px; box-shadow: 0 2px 3px rgba(0, 0, 0, .22); }
+  .namaKartu { display: block; font-size: 18px; line-height: 1.18; font-weight: 800; overflow-wrap: anywhere; }
+  .jenisKartu { display: block; font-size: 13px; line-height: 1.25; font-weight: 600; margin-top: 2px; }
+  .lantai { position: relative; height: 10px; background: #a9c4a3; border-radius: 0 0 5px 5px; box-shadow: inset 0 3px 0 #c6dac1; }
+  .lantai::after { content: ""; position: absolute; left: 14%; right: 14%; top: 10px; height: 16px; background: linear-gradient(#f6dc8f, rgba(246, 220, 143, 0)); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity .45s; }
+  a.kartuAplikasi:hover .daun, a.kartuAplikasi:focus-visible .daun { transform: rotateY(-38deg); }
+  a.kartuAplikasi:hover .lantai::after, a.kartuAplikasi:focus-visible .lantai::after { opacity: 1; }
   .mati { cursor: not-allowed; }
+  .mati .papanNama { background: #f0f3ee; border-color: #b9c4b6; color: #3c4a41; }
 
   /* Kartu pengenal */
   #profil { flex: 1 1 320px; max-width: 360px; display: flex; flex-direction: column; align-items: center; }
@@ -113,27 +114,22 @@
     #sapaan { font-size: 26px; }
     .ajakan { font-size: 16px; }
     #daftarKartu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
-    .kusen { height: 204px; border-width: 7px; border-bottom: 0; }
-    .daun { padding: 13px; }
-    .kaca { height: 88px; }
-    .kaca svg { width: 34px; height: 34px; }
-    .gagang { right: 9px; top: 113px; width: 9px; height: 9px; }
-    .namaKartu { font-size: 16px; padding-right: 10px; }
-    .jenisKartu { font-size: 13px; }
+    .kusen { border-width: 6px; border-bottom: 0; margin: 0 3%; }
+    .lis { height: 9px; }
+    .papanNama { left: 5%; right: 5%; top: 61.5%; height: 27.5%; padding: 1px 3px; }
+    .namaKartu { font-size: 15px; }
+    .jenisKartu { font-size: 12px; margin-top: 0; }
     .pintuBesar { width: 150px; }
-    .pintuBesar .kusen { height: 220px; }
-    .pintuBesar .kaca { height: 104px; }
-    .pintuBesar .kaca img { width: 76px; height: 84px; }
-    .pintuBesar .gagang { top: 134px; }
     #tombolKeluar { width: 100%; }
   }
   @media (max-width: 350px) {
     #daftarKartu { gap: 18px 14px; }
     .kusen { border-width: 5px; border-bottom: 0; }
-    .daun { padding: 10px; }
-    .namaKartu { font-size: 15px; padding-right: 0; }
+    .papanNama { left: 3%; right: 3%; top: 60.5%; height: 31%; border-width: 1px; padding: 0 2px; }
+    .namaKartu { font-size: 14px; line-height: 1.1; }
+    .jenisKartu { font-size: 11.5px; line-height: 1.15; }
   }
-  @media (prefers-reduced-motion: reduce) { .daun { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .daun, .lantai::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -145,10 +141,7 @@
   </section>
 
   <section id="panelMasuk">
-    <div class="pintuBesar" aria-hidden="true">
-      <div class="kusen"><div class="daun" style="background:#15803d;color:#ffffff"><div class="kaca"><img src="logo.jpeg" alt=""></div><div class="gagang"></div></div></div>
-      <div class="lantai"></div>
-    </div>
+    <div class="pintuBesar" id="pintuMasuk" aria-hidden="true"></div>
     <div class="kataMasuk">
       <h1>Portal SMK Teladan Batam</h1>
       <p class="redup">Satu pintu untuk membuka aplikasi sekolah. Masuk dengan akun Google yang Anda pakai di sekolah.</p>
@@ -212,17 +205,9 @@
   var cfg = window.PORTAL || {};
   var giliran = 0; // naik setiap masuk atau keluar, supaya balasan yang terlambat tidak tampil untuk orang berikutnya
 
-  var TERANG = "rgba(255,255,255,.38)";
-  var PINTU = {
-    CMS:   { warna: "#1f4e8c", ikon: "M4 5h16v14H4z M8 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M7 16c.5-2 5.5-2 6 0 M15.5 10H17 M15.5 14H17" },
-    SURAT: { warna: "#d9a441", tinta: "#2b1d05", garis: "rgba(43,29,5,.38)", ikon: "M3 6h18v12H3z M3 7l9 7l9-7" },
-    PGJ:   { warna: "#15803d", ikon: "M6 3h8l4 4v14H6z M14 3v4h4 M9 14l2 2l4-4" },
-    DASH:  { warna: "#14402b", ikon: "M4 20h16 M7 20v-7 M12 20V6 M17 20v-10" },
-    ABSS:  { warna: "#a8432a", ikon: "M4 6h2 M4 12h2 M4 18h2 M10 6h6 M10 12h6 M10 18h6 M18 11l1.5 1.5L22 10" },
-    GDG:   { warna: "#5b4a3a", ikon: "M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5l8-4.5 M12 12v9" }
-  };
-  var PINTU_LAIN = { warna: "#3f5566", ikon: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z" };
-  var PINTU_MATI = { warna: "#d3dbd0", tinta: "#3c4a41", garis: "rgba(60,74,65,.35)" };
+  var WARNA = { CMS: "#1f5a9c", SURAT: "#cf9330", PGJ: "#17803d", DASH: "#17503a", ABSS: "#b24a2f", GDG: "#8a5f3a" };
+  var WARNA_LAIN = "#4a6377";
+  var WARNA_MATI = "#c3cdc0";
   var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
   function el(id) { return document.getElementById(id); }
@@ -289,26 +274,144 @@
 
   /* ---------------------------------------------------------- pintu */
 
-  function gambarIkon(jalur) {
-    var ns = "http://www.w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.7");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
+  /*
+   * Tiap pintu digambar sebagai SVG 240 x 300, tanpa berkas gambar.
+   * Bayangan memakai hitam dan putih tembus pandang, jadi warna daun cukup satu.
+   */
+  var GELAP = "rgba(0,0,0,.2)", TIPIS = "rgba(0,0,0,.1)", CAHAYA = "rgba(255,255,255,.26)";
+
+  function gambarPintu(jenis, warna, mati) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 240 300");
+    svg.setAttribute("preserveAspectRatio", "none");
     svg.setAttribute("aria-hidden", "true");
-    var p = document.createElementNS(ns, "path");
-    p.setAttribute("d", jalur);
-    svg.appendChild(p);
+    var logam = mati ? "#8f9a8d" : "#e6bd5c", logamTua = mati ? "#727d70" : "#a87a22";
+    var kaca = mati ? "#e4eae1" : "#dff0f2", tinta = mati ? "#7d897b" : "#1c3a46", putih = mati ? "#eef1ec" : "#ffffff";
+
+    function b(tag, sifat) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in sifat) if (Object.prototype.hasOwnProperty.call(sifat, k)) n.setAttribute(k, sifat[k]);
+      svg.appendChild(n);
+    }
+    function kotak(x, y, l, t, isi, r) { b("rect", { x: x, y: y, width: l, height: t, fill: isi, rx: r || 0 }); }
+    function garis(d, warnaGaris, tebal) { b("path", { d: d, fill: "none", stroke: warnaGaris, "stroke-width": tebal, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
+    function isi(d, warnaIsi) { b("path", { d: d, fill: warnaIsi }); }
+    /* panel cekung: sisi atas kiri gelap, sisi bawah kanan terang */
+    function panel(x, y, l, t) {
+      kotak(x, y, l, t, TIPIS, 3);
+      garis("M" + x + " " + (y + t) + "V" + y + "H" + (x + l), GELAP, 2.5);
+      garis("M" + (x + l) + " " + y + "V" + (y + t) + "H" + x, CAHAYA, 2.5);
+    }
+    function kilau(x, y, t) { isi("M" + (x + 26) + " " + y + "h16l-26 " + t + "h-16z", "rgba(255,255,255,.55)"); }
+
+    kotak(0, 0, 240, 300, warna);
+    var bentuk = {
+      /* kantor: kaca lebar dengan kerai, kartu pegawai di baliknya */
+      CMS: function () {
+        kotak(26, 22, 188, 118, GELAP, 5); kotak(31, 27, 178, 108, kaca, 3);
+        for (var y = 34; y < 60; y += 8) kotak(31, y, 178, 3.5, mati ? "#c9d2c6" : "#b4d2d8");
+        kotak(76, 66, 88, 60, putih, 5); kotak(76, 66, 88, 12, warna, 4);
+        b("circle", { cx: 97, cy: 95, r: 8, fill: tinta }); isi("M83 119c1-11 7-14 14-14s13 3 14 14z", tinta);
+        kotak(120, 90, 34, 5, tinta, 2); kotak(120, 101, 34, 5, tinta, 2); kotak(120, 112, 22, 5, tinta, 2);
+        panel(26, 150, 150, 26);
+      },
+      /* kantor pos: jendela lengkung, amplop, dan lubang surat */
+      SURAT: function () {
+        isi("M46 140V88a74 66 0 0 1 148 0v52z", GELAP); isi("M52 135V88a68 60 0 0 1 136 0v47z", kaca);
+        garis("M120 28V62M66 66L88 82M174 66L152 82", putih, 4);
+        kotak(80, 78, 80, 52, putih, 4); garis("M82 81l38 28l38-28M82 128l27-26M158 128l-27-26", tinta, 3.5);
+        kotak(56, 150, 104, 24, logam, 5); kotak(66, 158, 84, 8, "#3a2a10", 4); garis("M60 153h96", "rgba(255,255,255,.6)", 2);
+      },
+      /* papan jepit berisi pengajuan yang disetujui, tergantung di pintu berpanel */
+      PGJ: function () {
+        panel(22, 20, 92, 152); panel(126, 20, 92, 118);
+        isi("M75 31h92v103h-92z", "rgba(0,0,0,.22)");
+        kotak(72, 26, 92, 104, mati ? "#a3ada0" : "#8a5a2e", 5); kotak(79, 38, 78, 86, putih, 2);
+        kotak(98, 20, 40, 15, logam, 4); b("circle", { cx: 118, cy: 21, r: 5, fill: logamTua });
+        kotak(88, 50, 44, 5, mati ? "#b9c3b6" : "#b8c7bd", 2); kotak(88, 62, 58, 5, mati ? "#b9c3b6" : "#b8c7bd", 2); kotak(88, 74, 36, 5, mati ? "#b9c3b6" : "#b8c7bd", 2);
+        b("circle", { cx: 134, cy: 100, r: 18, fill: mati ? "#8f9a8d" : "#17803d" }); garis("M125 100l7 7l12-14", putih, 5);
+      },
+      /* ruang pantau: empat kaca dengan grafik kehadiran */
+      DASH: function () {
+        kotak(28, 20, 184, 122, GELAP, 5); kotak(33, 25, 174, 112, kaca, 3); kilau(44, 25, 112); kilau(140, 25, 112);
+        var w = mati ? ["#9aa598", "#9aa598", "#9aa598", "#9aa598"] : ["#2f7fb8", "#17803d", "#d99a2b", "#c0492c"];
+        kotak(54, 96, 22, 32, w[0], 3); kotak(90, 74, 22, 54, w[1], 3); kotak(126, 86, 22, 42, w[2], 3); kotak(162, 54, 22, 74, w[3], 3);
+        garis("M46 130H194", tinta, 4); garis("M65 78L101 56L137 66L173 38", tinta, 3.5);
+        kotak(117, 25, 5, 112, putih); kotak(33, 78, 174, 4, putih);
+        panel(28, 152, 148, 24);
+      },
+      /* kelas: jendela tinggi, papan tulis dengan daftar hadir */
+      ABSS: function () {
+        kotak(24, 20, 192, 116, mati ? "#a3ada0" : "#c98f4e", 5); kotak(32, 28, 176, 100, mati ? "#8b9689" : "#1f4a3a", 2);
+        var y, i;
+        for (i = 0; i < 3; i++) {
+          y = 47 + i * 27;
+          garis("M50 " + y + "l6 6l11-13", mati ? "#dfe5dc" : "#f4d36b", 5);
+          garis("M82 " + y + "h" + [84, 62, 74][i], "rgba(255,255,255,.85)", 5);
+        }
+        kotak(24, 136, 192, 8, mati ? "#8f9a8d" : "#a06c31", 2); kotak(150, 131, 22, 6, putih, 2); kotak(178, 131, 14, 6, mati ? "#c3cdc0" : "#f4d36b", 2);
+        panel(24, 154, 152, 22);
+      },
+      /* gudang: papan kayu, palang silang, engsel besi, dan peti */
+      GDG: function () {
+        for (var x = 40; x < 240; x += 40) { kotak(x - 1.5, 0, 3, 300, GELAP); kotak(x + 1.5, 0, 1.5, 300, CAHAYA); }
+        kotak(0, 14, 240, 22, TIPIS); kotak(0, 14, 240, 2.5, CAHAYA); kotak(0, 33.500, 240, 2.5, GELAP);
+        kotak(0, 146, 240, 22, TIPIS); kotak(0, 146, 240, 2.5, CAHAYA); kotak(0, 165.500, 240, 2.5, GELAP);
+        garis("M14 142L226 40", "rgba(0,0,0,.16)", 20);
+        isi("M0 19h70l12 6l-12 6H0z", "#4a4f4c"); isi("M0 151h70l12 6l-12 6H0z", "#4a4f4c");
+        [14, 38, 60].forEach(function (k) { b("circle", { cx: k, cy: 25, r: 2.6, fill: "#c9cfcb" }); b("circle", { cx: k, cy: 157, r: 2.6, fill: "#c9cfcb" }); });
+        isi("M120 46l42 20l-42 20l-42-20z", mati ? "#dfe5dc" : "#f0c98a"); isi("M78 66l42 20v46l-42-20z", mati ? "#b4beb1" : "#d59f55"); isi("M162 66l-42 20v46l42-20z", mati ? "#a3ada0" : "#b98240");
+        isi("M95 58l42 20v14l9-4V74l-42-20z", putih);
+      },
+      MASUK: function () {
+        b("circle", { cx: 120, cy: 92, r: 71, fill: GELAP }); b("circle", { cx: 120, cy: 92, r: 67, fill: logam });
+        panel(26, 186, 84, 74); panel(130, 186, 84, 74);
+      },
+      LAIN: function () {
+        panel(24, 20, 90, 54); panel(126, 20, 90, 54); panel(24, 86, 90, 54); panel(126, 86, 90, 54);
+        b("circle", { cx: 120, cy: 80, r: 34, fill: putih });
+        kotak(103, 63, 15, 15, warna, 3); kotak(122, 63, 15, 15, warna, 3); kotak(103, 82, 15, 15, warna, 3); kotak(122, 82, 15, 15, warna, 3);
+      }
+    };
+    (Object.prototype.hasOwnProperty.call(bentuk, jenis) ? bentuk[jenis] : bentuk.LAIN)();
+
+    if (jenis !== "GDG") { kotak(0, 24, 7, 24, logamTua, 2); kotak(0, 240, 7, 24, logamTua, 2); }
+    kotak(0, 276, 240, 24, mati ? "#a3ada0" : "rgba(0,0,0,.24)"); kotak(0, 276, 240, 2, CAHAYA);
+    /* gagang */
+    kotak(205, 145, 15, 40, "rgba(0,0,0,.22)", 6); kotak(203, 142, 15, 40, logam, 6);
+    kotak(183, 155, 32, 9, logamTua, 4.5); kotak(183, 153, 32, 8, logam, 4); garis("M187 155h20", "rgba(255,255,255,.65)", 1.6);
+    b("circle", { cx: 210.5, cy: 173, r: 2.6, fill: "#3a2a10" });
+    /* tepi daun */
+    garis("M1.5 300V1.5H238.5", CAHAYA, 3); garis("M238.500 2V300", GELAP, 3);
     return svg;
+  }
+
+  function gambarKamar() {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "kamar"); svg.setAttribute("viewBox", "0 0 240 300"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    [["M0 0H240V300H0z", "#f7e2a4"], ["M0 0H240L196 34V236L240 300H0z", "#fbedc2"], ["M0 300L30 236H196L240 300z", "#d9b878"], ["M196 34L240 0V300L196 236z", "#edcf86"]].forEach(function (x) {
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", x[0]); p.setAttribute("fill", x[1]); svg.appendChild(p);
+    });
+    return svg;
+  }
+
+  function rangkaPintu(gambar, tambahan) {
+    var hasil = document.createDocumentFragment();
+    var kusen = buat("div", "kusen"), daun = buat("div", "daun");
+    daun.appendChild(gambar);
+    daun.appendChild(tambahan);
+    kusen.appendChild(gambarKamar());
+    kusen.appendChild(daun);
+    hasil.appendChild(buat("div", "lis"));
+    hasil.appendChild(kusen);
+    hasil.appendChild(buat("div", "lantai"));
+    return hasil;
   }
 
   function buatKartu(k) {
     var siap = k.status === "siap" && alamatAman(k.alamat);
-    var dasar = Object.prototype.hasOwnProperty.call(PINTU, k.kode) ? PINTU[k.kode] : PINTU_LAIN;
-    var rupa = siap ? dasar : PINTU_MATI;
+    var dikenal = Object.prototype.hasOwnProperty.call(WARNA, k.kode);
     var node = buat(siap ? "a" : "div", "kartuAplikasi" + (siap ? "" : " mati"));
     node.setAttribute("data-kode", String(k.kode));
     if (siap) {
@@ -318,22 +421,10 @@
     } else {
       node.setAttribute("aria-disabled", "true");
     }
-    var kusen = buat("div", "kusen");
-    var daun = buat("div", "daun");
-    daun.style.background = rupa.warna;
-    daun.style.color = rupa.tinta || "#ffffff";
-    var kaca = buat("div", "kaca");
-    kaca.style.borderColor = rupa.garis || TERANG;
-    kaca.appendChild(gambarIkon(dasar.ikon));
-    var kata = buat("div");
-    kata.appendChild(buat("span", "namaKartu", String(k.nama || k.kode).trim()));
-    if (!siap) kata.appendChild(buat("span", "jenisKartu", k.status === "perawatan" ? "sedang perawatan" : "belum dipasang"));
-    daun.appendChild(kaca);
-    daun.appendChild(buat("div", "gagang"));
-    daun.appendChild(kata);
-    kusen.appendChild(daun);
-    node.appendChild(kusen);
-    node.appendChild(buat("div", "lantai"));
+    var papan = buat("div", "papanNama");
+    papan.appendChild(buat("span", "namaKartu", String(k.nama || k.kode).trim()));
+    if (!siap) papan.appendChild(buat("span", "jenisKartu", k.status === "perawatan" ? "sedang perawatan" : "belum dipasang"));
+    node.appendChild(rangkaPintu(gambarPintu(dikenal ? k.kode : "LAIN", siap ? (dikenal ? WARNA[k.kode] : WARNA_LAIN) : WARNA_MATI, !siap), papan));
     var li = buat("li");
     li.appendChild(node);
     return li;
@@ -417,7 +508,7 @@
     kosongkan(daftar);
     el("tanggal").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
     el("sapaan").textContent = "Selamat " + salam() + ", " + namaPendek(j.nama) + ".";
-    el("infoWaktu").textContent = "Pintu dimuat dalam " + j.waktuMs + " ms.";
+    el("infoWaktu").textContent = "Pintu tampil dalam " + j.waktuMs + " ms.";
     for (var i = 0; i < j.kartu.length; i++) daftar.appendChild(buatKartu(j.kartu[i]));
     el("profil").hidden = !j.punyaProfil;
     el("panelKartu").className = j.punyaProfil ? "" : "tanpaProfil";
@@ -444,6 +535,8 @@
     pesan("");
     bersihkan();
     el("panelTunggu").hidden = false;
+    /* Diminta bersamaan supaya profil tidak menunggu pintu. Backend sendiri yang menolak bila profil belum dinyalakan. */
+    var janjiProfil = kirim({ token: token, minta: "profil" });
     kirim({ token: token }).then(function (j) {
       if (punyaku !== giliran) return;
       el("panelTunggu").hidden = true;
@@ -454,10 +547,10 @@
       }
       tampilkan(j);
       if (!j.punyaProfil) return;
-      kirim({ token: token, minta: "profil" }).then(function (h) {
+      janjiProfil.then(function (h) {
         if (punyaku !== giliran) return;
         isiProfil(h.ok ? h.profil : null);
-        el("infoWaktu").textContent += " Profil dimuat dalam " + h.waktuMs + " ms.";
+        el("infoWaktu").textContent += " Profil tampil dalam " + Math.max(h.waktuMs, j.waktuMs) + " ms.";
       });
     });
   }
@@ -479,6 +572,13 @@
     pesan("");
   });
 
+  (function () {
+    var bulat = buat("div", "bulat"), logo = document.createElement("img");
+    logo.src = "logo.jpeg";
+    logo.alt = "";
+    bulat.appendChild(logo);
+    el("pintuMasuk").appendChild(rangkaPintu(gambarPintu("MASUK", WARNA.PGJ, false), bulat));
+  })();
   el("pitaUji").hidden = cfg.uji !== true;
   periksaKonfigurasi();
   if (window.google && google.accounts) window.gsiSiap();
