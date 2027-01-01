@@ -187,8 +187,8 @@ function bidang(id, label, isi, catatan) { return '<div><label class="lab" for="
 function pilihan(daftar, nilai) { return daftar.map(function (o) { return '<option value="' + E(o[0]) + '"' + (o[0] === nilai ? " selected" : "") + ">" + E(o[1]) + "</option>"; }).join(""); }
 function form() {
   var f = S.form, d = S.d, kep = d.aku.peran === "KEPSEK", h = '<form class="lembar" id="formIzin" novalidate>';
-  var bantu = d.rekan.filter(function (o) { return o.tanpaEmail; });
-  if (bantu.length) h += bidang("f-untuk", "Untuk siapa?", '<select id="f-untuk" data-f="untuk">' + pilihan([["", "Diri saya sendiri"]].concat(bantu.map(function (o) { return [o.nomor, o.nama]; })), f.untuk) + "</select>", "Hanya pegawai yang tidak punya email. Nama Anda ikut tercatat sebagai pengisi.");
+  var bantu = d.rekan.filter(function (o) { return o.bantu; });
+  if (bantu.length) h += bidang("f-untuk", "Untuk siapa?", '<select id="f-untuk" data-f="untuk">' + pilihan([["", "Diri saya sendiri"]].concat(bantu.map(function (o) { return [o.nomor, o.nama]; })), f.untuk) + "</select>", "Hanya pegawai yang belum punya email belajar.id. Nama Anda tercatat sebagai pengisi, dan orangnya dikabari bila punya email.");
   h += '<fieldset class="jenis"><legend>Jenisnya apa?</legend>' + Object.keys(NAMA).map(function (k) { return '<label><input type="radio" name="jenis" id="j-' + k + '" value="' + k + '"' + (f.jenis === k ? " checked" : "") + "><b>" + NAMA[k] + "</b><small>" + KET[k] + "</small></label>"; }).join("") + "</fieldset>";
   if (f.jenis) {
     var mulai = '<input type="date" id="f-mulai" data-f="mulai" value="' + E(f.mulai) + '">';
